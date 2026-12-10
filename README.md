@@ -62,6 +62,92 @@ setup instructions if it cannot find a compiler.
 Closing the window restores your original cursors. Minimizing hides the app to
 the tray.
 
+## Pack format
+
+Packs live in a `packs\` folder beside `bin\v0idcursor.exe`. A pack is one
+subfolder containing a `pack.ini` and its cursor files:
+
+```
+bin\v0idcursor.exe
+packs\
+  my-cursors\
+    pack.ini
+    assets\
+      01_Arrow.cur
+      02_Help.cur
+      03_AppStarting.ani
+      ...
+```
+
+The subfolder name is only a slug (lowercase, non‑alphanumeric characters
+collapsed to a single `-`); the app identifies packs by the `pack.ini` inside
+them. `pack.ini` must be **UTF‑16 LE with BOM**.
+
+`[pack]` holds the display name. Every cursor role is its own section, and the
+section name must be exactly one of these (case‑insensitive):
+
+| Section | Windows cursor |
+|---|---|
+| `Arrow` | Normal Select |
+| `Help` | Help Select |
+| `AppStarting` | Working in Background |
+| `Wait` | Busy |
+| `Crosshair` | Precision Select |
+| `IBeam` | Text Select |
+| `NWPen` | Handwriting |
+| `No` | Unavailable |
+| `SizeNS` | Vertical Resize |
+| `SizeWE` | Horizontal Resize |
+| `SizeNWSE` | Diagonal Resize 1 |
+| `SizeNESW` | Diagonal Resize 2 |
+| `SizeAll` | Move |
+| `UpArrow` | Alternate Select |
+| `Hand` | Link Select |
+| `Pin` | Location Select |
+| `Person` | Person Select |
+
+Each role section looks like this:
+
+```ini
+[pack]
+name=My Cursors
+
+[Arrow]
+file=assets/01_Arrow.cur
+source=assets/arrow.png
+sheet=0
+hotspot_x=2
+hotspot_y=2
+hotspot_size=32
+```
+
+- `file` — **required**; path to a `.cur` or `.ani`, relative to the pack folder
+  (absolute paths also work). A role whose file is missing or unreadable is
+  skipped.
+- `source` — optional original `.png`, `.gif`, `.jpg`, `.jpeg`, or `.bmp` used to
+  regenerate that cursor.
+- `sheet` — `1` when `source` is a horizontal spritesheet that should be split
+  into square frames.
+- `hotspot_x`, `hotspot_y`, `hotspot_size` — hotspot in pixels; defaults are
+  `0`, `0`, and `32`.
+
+Recognized file types: `.cur` (static) and `.ani` (animated) for the cursor
+itself; `.png`, `.gif`, `.jpg`, `.jpeg`, `.bmp` for source images. Anything else
+is ignored.
+
+### Importing an existing pack
+
+- **Folder:** the app looks for a `.inf` first. If there is none, it matches
+  `*.cur` / `*.ani` by base name against the section keys, plus common hints
+  such as `normal`, `help`, `busy`, `working`, `text`, `link`, `move`,
+  `vertical`, `horizontal`, `diagonal`, `person`.
+- **`.inf` file:** reads `[Strings]` and the standard Windows cursor scheme list
+  from `[Scheme.Reg]` (the `Control Panel\Cursors\Schemes` value), in role
+  order.
+
+Imported files are copied to `packs\<slug>\assets\NN_Role.ext` (for example
+`01_Arrow.cur`) and `pack.ini` is written for you.
+
 ## Limitations
 
 - The secure desktop (UAC prompts, lock screen, login screen) always uses the
