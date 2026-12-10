@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="184" y2="184">
+      <stop offset="0" stop-color="#6cb6ff"/>
+      <stop offset="0.55" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#56d4dd"/>
+    </linearGradient>
+    <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="60" y1="36" x2="128" y2="146">
+      <stop offset="0" stop-color="#eaf6ff"/>
+      <stop offset="0.5" stop-color="#9cc8ff"/>
+      <stop offset="1" stop-color="#b7a6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="42" fill="#07080d"/>
+  <rect x="10" y="10" width="172" height="172" rx="34" stroke="url(#g)" stroke-width="4"/>
+  <ellipse cx="96" cy="98" rx="74" ry="30" transform="rotate(-28 96 98)" stroke="url(#g)" stroke-width="2.5" opacity="0.55"/>
+  <ellipse cx="96" cy="98" rx="52" ry="20" transform="rotate(-28 96 98)" stroke="url(#g)" stroke-width="1.5" opacity="0.3"/>
+  <circle cx="40" cy="52" r="3.2" fill="#cfe6ff"/>
+  <circle cx="154" cy="140" r="2.4" fill="#a9d4ff"/>
+  <circle cx="148" cy="50" r="1.8" fill="#d8c8ff"/>
+  <circle cx="96" cy="96" r="58" fill="#0b1020" opacity="0.92"/>
+  <circle cx="96" cy="96" r="58" stroke="url(#g)" stroke-width="2" opacity="0.5"/>
+  <path d="M60 36 L60 137 L82 114 L99 142 L110 137 L94 109 L122 109 Z" fill="url(#a)" stroke="#eaf4ff" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>
